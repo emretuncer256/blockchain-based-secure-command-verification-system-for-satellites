@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Satellite Command System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="logo">
+                <div class="satellite-icon">🛰️</div>
+                <h1>Blockchain Satellite Command System</h1>
+                <p class="subtitle">Secure Command Verification Platform</p>
+            </div>
+
+            <div class="login-box">
+                <h2>Ground Control Authentication</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+
+                <div class="credentials-hint">
+                    <p><strong>Default Credentials:</strong></p>
+                    <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <span class="satellite-icon">🛰️</span>
+                <h1>Ground Control Station</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info">👤 <span id="currentUser"></span></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalBlocks">0</div>
+                    <div class="stat-label">Total Blocks</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="blockchainStatus">VALID</div>
+                    <div class="stat-label">Blockchain Status</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🛰️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="satelliteStatus">STANDBY</div>
+                    <div class="stat-label">Satellite Status</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="commandsExecuted">0</div>
+                    <div class="stat-label">Commands Executed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Command Center -->
+            <div class="panel command-panel">
+                <h2>🎮 Command Center</h2>
+
+                <div class="command-form">
+                    <label for="commandInput">Enter Satellite Command</label>
+                    <input type="text" id="commandInput" placeholder="e.g., ROTATE_ANTENNA_45_DEGREES"
+                        class="command-input">
+
+                    <div class="quick-commands">
+                        <p>Quick Commands:</p>
+                        <button class="quick-cmd" data-cmd="ROTATE_ANTENNA_45_DEGREES">Rotate Antenna</button>
+                        <button class="quick-cmd" data-cmd="CAPTURE_IMAGE_SECTOR_A">Capture Image</button>
+                        <button class="quick-cmd" data-cmd="TRANSMIT_DATA_PACKAGE_1">Transmit Data</button>
+                        <button class="quick-cmd" data-cmd="ADJUST_ORBIT_ALTITUDE_500KM">Adjust Orbit</button>
+                    </div>
+
+                    <button id="sendCommandBtn" class="btn btn-primary btn-large">
+                        🚀 Send Command
+                    </button>
+                </div>
+
+                <div id="commandResult" class="result-box"></div>
+            </div>
+
+            <!-- Right Panel - Blockchain Viewer -->
+            <div class="panel blockchain-panel">
+                <div class="panel-header">
+                    <h2>⛓️ Blockchain Ledger</h2>
+                    <button id="refreshBlockchainBtn" class="btn btn-small">🔄 Refresh</button>
+                </div>
+
+                <div id="blockchainContainer" class="blockchain-container">
+                    <div class="loading">Loading blockchain...</div>
+                </div>
+
+                <button id="verifyBlockchainBtn" class="btn btn-secondary btn-block">
+                    🔍 Verify Blockchain Integrity
+                </button>
+            </div>
+        </div>
+
+        <!-- Satellite Status Panel -->
+        <div class="satellite-status-panel">
+            <h3>📡 Satellite Status Monitor</h3>
+            <div id="satelliteInfo" class="satellite-info">
+                <p>Waiting for commands...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
